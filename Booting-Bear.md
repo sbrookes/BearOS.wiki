@@ -21,7 +21,18 @@ LABEL bear
 
 5. Download and/or build the a suitable qemu version. We have tested with version 2.12.0
 
-6. Run qemu: 
+6. Build bear. Note that to boot the kernel alone you need to make sure the appropriate lines are commented out in `tools/fdisk/partition.sh.standalone`: 
+
+```
+# these two lines for booting bear kernel AND hypervisor
+#sudo cp $BEAR_BIN/hypv partition/binaryte
+#sudo cp $BEAR_BIN/kernel partition/kernel
+
+# this line for booting bear kernel WITHOUT hypervisor.
+sudo cp $BEAR_BIN/kernel partition/binaryte
+```
+
+7. Run qemu: 
 
 ```
 qemu-2.12.0/x86_64-softmmu/qemu-system-x86_64 -cpu host -accel kvm -netdev user,id=net0,net=192.168.88.0/24,tftp=/tftpboot/,bootfile=pxelinux.0 -device virtio-net-pci,netdev=net0 -serial stdio -m 4096 -smp 8
