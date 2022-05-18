@@ -21,4 +21,4 @@ One issue you may face is that the standard include files for your GCC instance 
 
 After fixing the top-level `CMakeLists.txt`, you can run `./mkall` (without the `-s`) to rerun that build without overwriting the `CMakeLists.txt` file. If you want a more permanent fix, you can exit `CMakeLists.txt.standalone` which is where `./mkall -s` gets the `CMakeLists.txt` from.
 
-Finally, the build scripts use loop devices to build a bootable disk image. These loop devices are hardcoded in `tools/fdisk/partition.sh.standalone` and `tools/fdisk/Makefile`. Make sure that they do not override in-use loop devices on your system. Currently they are hard-coded to `loop8` and `loop9`.
+Finally, the build scripts use loop devices to build a bootable disk image. These loop devices are hardcoded in `tools/fdisk/partition.sh.standalone` and `tools/fdisk/Makefile`. Make sure that they do not override in-use loop devices on your system. Currently they are hard-coded to `loop0` and `loop9`.
